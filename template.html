@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Наташа, вставай!</title>
+<style>
+*{box-sizing:border-box}body{background:#1f242c;margin:0;color:#fff5db;display:grid;place-content:center;min-height:100vh;min-height:100dvh;font:600 15px system-ui;text-align:center;overscroll-behavior:none}
+canvas{cursor:pointer;display:block;height:auto;width:min(100vw,150vh);width:min(100vw,150dvh);aspect-ratio:3/2;touch-action:none;user-select:none;box-shadow:0 8px 80px #101f20}
+nav{display:none}button{touch-action:none;border:0;border-radius:20px;background:#ffe8bd;color:#393043;font:bold 32px system-ui;user-select:none;-webkit-user-select:none}
+button:active{background:#ffb253}
+@media (max-aspect-ratio: 1/1){nav{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px 6vw}button{height:70px}nav span{grid-column:1/-1;font-size:14px}}
+</style>
+<canvas width="1080" height="720" aria-label="Наташа, вставай! Движение стрелками или касанием. Пробел — начать или приостановить игру."></canvas>
+<nav><button aria-label="Влево">←</button><button aria-label="Вправо">→</button><span>Для большого поля поверните телефон</span></nav>
+<script>
+/*LICENSE*/
+CORE
+</script><script>
+'use strict';
+const canvas=document.querySelector('canvas');let g=canvas.getContext('2d');
+g.lineJoin=g.lineCap='round';
+
+const ink='#412d39',milk='#fff4da',red='#d83843',mint='#14605b',gold='#ffc549';
+
+const {sin,cos,abs,max,min,PI}=Math,clamp=(x,a,b)=>min(b,max(a,x));
+function paint(p,f,s,w){if(f){g.fillStyle=f;g.fill(p)}if(s){g.lineWidth=w;g.strokeStyle=s;g.stroke(p)}}
+function path(d,f,s,w=3){paint(new Path2D(d),f,s,w)}
+function line(d,s=ink,w=3){path(d,null,s,w)}
+function el(x,y,a,b,f,s,w=3){const p=new Path2D();p.ellipse(x,y,a,b,0,0,2*PI);paint(p,f,s,w)}
+function box(x,y,a,b,r,f,s,w=3){const p=new Path2D();p.roundRect(x,y,a,b,r);paint(p,f,s,w)}
+function group(x,y,angle,k,draw){g.save();g.translate(x,y);g.rotate(angle);g.scale(k,k);draw();g.restore()}
+function txt(str,x,y,size,color=ink,weight=800){g.font=weight+' '+size+'px "Arial Rounded MT Bold",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.fillText(str,x,y)}
+
+GRAPHICS
+GAME
+</script></html>
