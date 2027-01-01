@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Наташа, вставай!</title>
+<style>
+body{margin:0;display:grid;place-items:center;background:#1f242c;color:#fff5db;min-height:100vh;min-height:100dvh;font:600 18px system-ui;text-align:center;overscroll-behavior:none}
+canvas{display:block;cursor:pointer;outline:none;touch-action:none;user-select:none;box-shadow:0 8px 80px #101f20}
+#status{position:fixed;max-width:85vw;pointer-events:none}
+</style>
+<canvas id="canvas" tabindex="0" aria-label="Наташа, вставай! Движение стрелками или касанием. Пробел начинает и приостанавливает игру."></canvas>
+<div id="status">Загрузка игры…</div>
+<script>
+const board=document.getElementById('canvas'), message=document.getElementById('status');
+function fit(){
+  const portrait=innerHeight>=innerWidth;
+  const columns=portrait?6:3, rows=portrait?5:2;
+  const unit=Math.max(1,Math.floor(Math.min(innerWidth/columns,innerHeight/rows)));
+  board.width=columns*unit;
+  board.height=rows*unit;
+}
+fit();
+addEventListener('resize',fit);
+var Module={canvas:board,onRuntimeInitialized(){message.hidden=true},
+  onAbort(){message.hidden=false;message.textContent='Не удалось запустить игру. Проверьте, включён ли WebGL в браузере.'}};
+if(!crossOriginIsolated || typeof SharedArrayBuffer==='undefined'){
+  message.textContent='Распакуйте архив и запустите Start.command на Mac или Start.bat на Windows. Для игры нужен локальный сервер.';
+}else{
+  const script=document.createElement('script');
+  script.src='game.js';
+  document.body.appendChild(script);
+}
+</script>
+</html>
